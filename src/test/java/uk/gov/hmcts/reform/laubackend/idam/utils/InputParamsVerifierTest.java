@@ -7,7 +7,7 @@ import uk.gov.hmcts.reform.laubackend.idam.dto.LogonLog;
 import uk.gov.hmcts.reform.laubackend.idam.exceptions.InvalidRequestException;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
 import static uk.gov.hmcts.reform.laubackend.idam.constants.ExceptionMessageConstants.EMAIL_ADDRESS_POST_EXCEPTION_MESSAGE;
 import static uk.gov.hmcts.reform.laubackend.idam.constants.ExceptionMessageConstants.IPADDRESS_POST_EXCEPTION_MESSAGE;
@@ -24,95 +24,77 @@ class InputParamsVerifierTest {
     @Test
     void shouldNotVerifyUserIdForLogonLog() {
         final String userId = RandomStringUtils.secure().nextAlphanumeric(65);
-        try {
-            final LogonLog logonLog = new LogonLog();
-            logonLog.setUserId(userId);
+        final LogonLog logonLog = new LogonLog();
+        logonLog.setUserId(userId);
 
-            verifyRequestLogonLogParamsConditions(logonLog);
+        final InvalidRequestException exception = assertThrows(
+                InvalidRequestException.class, () -> verifyRequestLogonLogParamsConditions(logonLog));
 
-            fail("The method should have thrown InvalidRequestException due to invalid userId");
-        } catch (final InvalidRequestException invalidRequestException) {
-            assertThat(invalidRequestException.getMessage())
-                    .isEqualTo(appendExceptionParameter(USERID_POST_EXCEPTION_MESSAGE, userId));
-        }
+        assertThat(exception.getMessage())
+                .isEqualTo(appendExceptionParameter(USERID_POST_EXCEPTION_MESSAGE, userId));
     }
 
     @Test
     void shouldNotVerifyEmailAddressForLogonLog() {
-        try {
-            final LogonLog logonLog = new LogonLog();
-            logonLog.setEmailAddress(RandomStringUtils.secure().nextAlphanumeric(71));
+        final LogonLog logonLog = new LogonLog();
+        logonLog.setEmailAddress(RandomStringUtils.secure().nextAlphanumeric(71));
 
-            verifyRequestLogonLogParamsConditions(logonLog);
+        final InvalidRequestException exception = assertThrows(
+                InvalidRequestException.class, () -> verifyRequestLogonLogParamsConditions(logonLog));
 
-            fail("The method should have thrown InvalidRequestException due to invalid email");
-        } catch (final InvalidRequestException invalidRequestException) {
-            assertThat(invalidRequestException.getMessage())
-                    .isEqualTo(EMAIL_ADDRESS_POST_EXCEPTION_MESSAGE);
-        }
+        assertThat(exception.getMessage())
+                .isEqualTo(EMAIL_ADDRESS_POST_EXCEPTION_MESSAGE);
     }
 
 
     @Test
     void shouldNotVerifyLoginStateForLogonLog() {
-        try {
-            final LogonLog logonLog = new LogonLog();
-            logonLog.setLoginState("some random stuff");
+        final LogonLog logonLog = new LogonLog();
+        logonLog.setLoginState("some random stuff");
 
-            verifyRequestLogonLogParamsConditions(logonLog);
+        final InvalidRequestException exception = assertThrows(
+                InvalidRequestException.class, () -> verifyRequestLogonLogParamsConditions(logonLog));
 
-            fail("The method should have thrown InvalidRequestException due to invalid login state");
-        } catch (final InvalidRequestException invalidRequestException) {
-            assertThat(invalidRequestException.getMessage())
-                    .isEqualTo(LOGIN_STATE_EXCEPTION_MESSAGE);
-        }
+        assertThat(exception.getMessage())
+                .isEqualTo(LOGIN_STATE_EXCEPTION_MESSAGE);
     }
 
     @Test
     void shouldNotVerifyServiceForLogonLog() {
         final String service = RandomStringUtils.secure().nextAlphanumeric(71);
-        try {
-            final LogonLog logonLog = new LogonLog();
-            logonLog.setService(service);
+        final LogonLog logonLog = new LogonLog();
+        logonLog.setService(service);
 
-            verifyRequestLogonLogParamsConditions(logonLog);
+        final InvalidRequestException exception = assertThrows(
+                InvalidRequestException.class, () -> verifyRequestLogonLogParamsConditions(logonLog));
 
-            fail("The method should have thrown InvalidRequestException due to invalid service");
-        } catch (final InvalidRequestException invalidRequestException) {
-            assertThat(invalidRequestException.getMessage())
-                    .isEqualTo(appendExceptionParameter(SERVICE_POST_EXCEPTION_MESSAGE, service));
-        }
+        assertThat(exception.getMessage())
+                .isEqualTo(appendExceptionParameter(SERVICE_POST_EXCEPTION_MESSAGE, service));
     }
 
     @Test
     void shouldNotVerifyIpaddressForLogonLog() {
-        try {
-            final LogonLog logonLog = new LogonLog();
-            logonLog.setIpAddress(RandomStringUtils.secure().nextAlphanumeric(71));
+        final LogonLog logonLog = new LogonLog();
+        logonLog.setIpAddress(RandomStringUtils.secure().nextAlphanumeric(71));
 
-            verifyRequestLogonLogParamsConditions(logonLog);
+        final InvalidRequestException exception = assertThrows(
+                InvalidRequestException.class, () -> verifyRequestLogonLogParamsConditions(logonLog));
 
-            fail("The method should have thrown InvalidRequestException due to invalid ip address");
-        } catch (final InvalidRequestException invalidRequestException) {
-            assertThat(invalidRequestException.getMessage())
-                    .isEqualTo(IPADDRESS_POST_EXCEPTION_MESSAGE);
-        }
+        assertThat(exception.getMessage())
+                .isEqualTo(IPADDRESS_POST_EXCEPTION_MESSAGE);
     }
 
     @Test
     void shouldNotVerifyTimestampForLogon() {
         final String timestamp = "2021-106-23T22:20:05";
-        try {
-            final LogonLog logonLog = new LogonLog();
-            logonLog.setTimestamp(timestamp);
+        final LogonLog logonLog = new LogonLog();
+        logonLog.setTimestamp(timestamp);
 
-            verifyRequestLogonLogParamsConditions(logonLog);
+        final InvalidRequestException exception = assertThrows(
+                InvalidRequestException.class, () -> verifyRequestLogonLogParamsConditions(logonLog));
 
-            fail("The method should have thrown InvalidRequestException due to invalid timestamp");
-        } catch (final InvalidRequestException invalidRequestException) {
-            assertThat(invalidRequestException.getMessage())
-                    .isEqualTo(appendExceptionParameter(TIMESTAMP_POST_EXCEPTION_MESSAGE, timestamp));
-        }
+        assertThat(exception.getMessage())
+                .isEqualTo(appendExceptionParameter(TIMESTAMP_POST_EXCEPTION_MESSAGE, timestamp));
     }
 
 }
