@@ -18,7 +18,7 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -57,22 +57,18 @@ class AuthServiceTest {
 
     @Test
     void testShouldErrorIfServiceNotAuthenticated() {
-        try {
-            authService.authenticateService(null);
-            fail("The method should have thrown InvalidAuthenticationException");
-        } catch (InvalidServiceAuthorizationException iae) {
-            assertThat(iae.getMessage()).isEqualTo("Missing ServiceAuthorization header");
-        }
+        InvalidServiceAuthorizationException exception = assertThrows(
+                InvalidServiceAuthorizationException.class, () -> authService.authenticateService(null));
+
+        assertThat(exception.getMessage()).isEqualTo("Missing ServiceAuthorization header");
     }
 
     @Test
     void testShouldErrorIfAuthorizationHeaderNull() {
-        try {
-            authService.authorize(null);
-            fail("The method should have thrown InvalidAuthorizationException");
-        } catch (InvalidAuthorizationException iae) {
-            assertThat(iae.getMessage()).isEqualTo("Missing Authorization header");
-        }
+        InvalidAuthorizationException exception = assertThrows(
+                InvalidAuthorizationException.class, () -> authService.authorize(null));
+
+        assertThat(exception.getMessage()).isEqualTo("Missing Authorization header");
     }
 
     @Test
