@@ -314,7 +314,7 @@ def versions = [
   pact              : '4.7.7',
   reformLogging     : '8.0.0',
   restAssured       : '7.0.0',
-  serenity          : '5.4.2',
+  serenity          : '5.4.3',
   serviceAuthVersion: '6.1.2',
   sonarPitest       : '0.5',
   springBoot        : springBoot.class.package.implementationVersion,
