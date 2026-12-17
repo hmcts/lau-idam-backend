@@ -319,7 +319,7 @@ def versions = [
   sonarPitest       : '0.5',
   springBoot        : springBoot.class.package.implementationVersion,
   testcontainers    : '2.0.5',
-  wiremock          : '3.13.2',
+  wiremock          : '3.13.3',
 ]
 
 configurations.all {
