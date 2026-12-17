@@ -168,29 +168,6 @@ Finally you can remove all volumes - not this rmoves all existing database value
 There is no need to remove postgres and java or similar core images.
 
 
-## Hystrix
-
-[Hystrix](https://github.com/Netflix/Hystrix/wiki) is a library that helps you control the interactions
-between your application and other services by adding latency tolerance and fault tolerance logic. It does this
-by isolating points of access between the services, stopping cascading failures across them,
-and providing fallback options. We recommend you to use Hystrix in your application if it calls any services.
-
-### Hystrix circuit breaker
-
-This API has [Hystrix Circuit Breaker](https://github.com/Netflix/Hystrix/wiki/How-it-Works#circuit-breaker)
-already enabled. It monitors and manages all the`@HystrixCommand` or `HystrixObservableCommand` annotated methods
-inside `@Component` or `@Service` annotated classes.
-
-### Other
-
-Hystrix offers much more than Circuit Breaker pattern implementation or command monitoring.
-Here are some other functionalities it provides:
-* [Separate, per-dependency thread pools](https://github.com/Netflix/Hystrix/wiki/How-it-Works#isolation)
-* [Semaphores](https://github.com/Netflix/Hystrix/wiki/How-it-Works#semaphores), which you can use to limit
-  the number of concurrent calls to any given dependency
-* [Request caching](https://github.com/Netflix/Hystrix/wiki/How-it-Works#request-caching), allowing
-  different code paths to execute Hystrix Commands without worrying about duplicating work
-
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
